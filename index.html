@@ -140,6 +140,7 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .field input:disabled,.field select:disabled,.field textarea:disabled{background:var(--surface-2);color:var(--muted)}
 .readonly{border:1px dashed var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface-2)}
 .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#pacSeg{grid-template-columns:repeat(3,1fr)}
 .seg button{min-height:48px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:18px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .seg button:disabled{opacity:.5;cursor:not-allowed}
@@ -584,7 +585,7 @@ function renderForm(){
     '<div class="field"><label for="f-interprete"><span class="num">4</span>Interpreter&rsquo;s name</label><input id="f-interprete" data-f="interprete" autocomplete="name" value="' + esc(r.interprete) + '" placeholder="First and last name" list="dl-interpretes"' + dis + '><datalist id="dl-interpretes">' +
       byPais(CAT.interpretes, pais).map(function(i){ return '<option value="' + esc(i.nombre) + '"></option>'; }).join('') + '</datalist></div>' +
     '<div class="field"><span class="lab" id="pacLab"><span class="num">5</span>Number of patients</span><div class="seg" role="group" aria-labelledby="pacLab" id="pacSeg">' +
-      [1,2,3,4,5].map(function(n){ return '<button type="button" data-pac="' + n + '" aria-pressed="' + (r.pacientes === n) + '"' + dis + '>' + n + '</button>'; }).join('') + '</div></div>' +
+      [1,2,3].map(function(n){ return '<button type="button" data-pac="' + n + '" aria-pressed="' + (r.pacientes === n) + '"' + dis + '>' + n + '</button>'; }).join('') + '</div></div>' +
     '<div class="times" id="times1"></div>' +
     '<div class="field"><label for="f-medico"><span class="num">8</span>Doctor&rsquo;s name</label><select id="f-medico" data-f="medico"' + dis + '>' + opts(byPais(CAT.medicos, pais), r.medico, function(m){ return m.nombre + (pais ? '' : ' · ' + m.pais); }, function(m){ return m.nombre; }, 'Select the doctor') + '</select></div>' +
     '<div class="times" id="times2"></div>' +

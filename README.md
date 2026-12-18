@@ -131,7 +131,7 @@ La app está en inglés y sigue el orden del formato en papel:
 
 **Atenciones:** una fila por atención familiar con:
 - ID único
-- Gira, país, fecha, comunidad, intérprete, pacientes (1–5)
+- Gira, país, fecha, comunidad, intérprete, pacientes (1–3)
 - Las 5 horas completas (fecha y hora, 24 h, UTC−6)
 - Médico y comentarios
 - Minutos calculados: intake, espera del médico, consulta, total del paciente y tiempo del médico en el grupo
